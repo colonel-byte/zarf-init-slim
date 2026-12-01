@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/zarf-dev/zarf/refs/heads/main/src/pkg/schema/zarf-v1beta1-component-schema.json
+apiVersion: zarf.dev/v1beta1
+kind: ZarfComponentConfig
+metadata:
+  name: mutate-namespaces
+component:
+  actions:
+    onDeploy:
+      before:
+        - description: make sure namespaces are mutated
+          enableTemplating: true
+          cmd: |-
+            set -euo pipefail
+            {{- if and (hasKey .Values "mutate") (hasKey .Values.mutate "namespaces") }}
+            {{- range .Values.mutate.namespaces }}
+            zarf tools kubectl label namespace {{ . | quote }} zarf.dev/agent=mutate --overwrite
+            {{- end }}
+            {{- end }}
