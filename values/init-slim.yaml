@@ -40,5 +40,6 @@ seedRegistry:
 agent:
   tolerations:
     - operator: Exists
-mutate:
-  namespaces: []
+namespace:
+  create: []
+  mutate: []

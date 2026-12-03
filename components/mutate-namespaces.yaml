@@ -5,15 +5,18 @@ kind: ZarfComponentConfig
 metadata:
   name: mutate-namespaces
 component:
+  manifests:
+    - name: namespaces
+      enableTemplating: true
+      files:
+        - manifests/namespaces.yaml
   actions:
     onDeploy:
-      before:
-        - description: make sure namespaces are mutated
+      onSuccess:
+        - description: label namespaces for mutation
           enableTemplating: true
           cmd: |-
             set -euo pipefail
-            {{- if and (hasKey .Values "mutate") (hasKey .Values.mutate "namespaces") }}
-            {{- range .Values.mutate.namespaces }}
+            {{- range .Values.namespace.mutate }}
             zarf tools kubectl label namespace {{ . | quote }} zarf.dev/agent=mutate --overwrite
-            {{- end }}
             {{- end }}

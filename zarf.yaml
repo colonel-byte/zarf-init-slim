@@ -58,7 +58,7 @@ components:
       - name: docker.io/alpine/socat:1.8.1.3
         id: proxy
 
-  # Labels namespaces specified in .Values.mutate.namespaces with zarf.dev/agent=mutate
+  # Creates namespaces in .Values.namespace.create and labels those in .Values.namespace.mutate with zarf.dev/agent=mutate
   - name: mutate-namespaces
     optional: true
     import:
