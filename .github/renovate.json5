@@ -44,7 +44,16 @@
   "github-actions": {
     enabled: true
   },
-  dependencyDashboard: true,
+  dependencyDashboard: {
+    "enabled": true,
+    "autoclose": false,
+    "title": "Dependency Dashboard",
+    "header": "This issue lists Renovate updates and detected dependencies.",
+    "osvVulnerabilitySummary": "unresolved",
+    "reportAbandonment": true,
+    "pinned": false,
+    "customize": {}
+  },
   customManagers: [
     {
       customType: "regex",
