@@ -37,7 +37,7 @@ components:
             targetPath: .
     images:
       # renovate: datasource=docker depName=ghcr.io/distribution/distribution
-      - name: ghcr.io/distribution/distribution:3.1.3
+      - name: ghcr.io/distribution/distribution:3.1.4
         id: registry
       # renovate: datasource=docker depName=docker.io/alpine/socat
       - name: docker.io/alpine/socat:1.8.1.3
@@ -52,7 +52,7 @@ components:
         - url: oci://ghcr.io/zarf-dev/components/init/zarf-registry:v1.1.0
     images:
       # renovate: datasource=docker depName=ghcr.io/distribution/distribution
-      - name: ghcr.io/distribution/distribution:3.1.3
+      - name: ghcr.io/distribution/distribution:3.1.4
         id: registry
       # renovate: datasource=docker depName=docker.io/alpine/socat
       - name: docker.io/alpine/socat:1.8.1.3
